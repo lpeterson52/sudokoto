@@ -8,32 +8,23 @@
 import Foundation
 import SwiftUI
 
+
 struct MainMenuView: View {
-    @State private var startGame = false
     
     var body: some View {
-        VStack {
+
+        NavigationStack {
+            
+            // Title
             Text("Sudokoto")
                 .font(.largeTitle)
-            Button("Start Game") {
-                self.startGame.toggle()
-            }   .padding(10)
-                .font(.headline)
-                .foregroundColor(.white)
+            NavigationLink("Level Select", destination: DifficultySelectView())
+                .padding(10)
+                .frame(minWidth:120, idealWidth: 200, minHeight: 50, idealHeight: 100)
                 .background(Color.blue)
+                .foregroundStyle(Color.white)
                 .clipShape(Capsule())
-                .shadow(radius: 4)
-            if self.startGame {
                 
-            }
-            Button("Settings") {
-                
-            }   .padding(10)
-                .font(.headline)
-                .foregroundColor(.white)
-                .background(Color.blue)
-                .clipShape(Capsule())
-                .shadow(radius: 4)
         }
     }
 }
